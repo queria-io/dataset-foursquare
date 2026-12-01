@@ -1,0 +1,101 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 日本の場所
+description: |-
+  Foursquare OS Places のうち、国コードが JP の場所です。1 行が 1 か所で、配布元の全列（作成日・最終確認日・閉店日・品質の印・電話番号・Web サイト・メールアドレス・SNS）を名前と値を変えずに持ち、メッシュコードを足しています。
+
+  - 閉店した場所も行として残っています。営業中の場所に絞るときは date_closed が NULL の行を使ってください
+  - unresolved_flags は利用者の報告で付いた印で、配布元がまだ裏付けていないものです
+  - fsq_place_id は Overture Maps の places で Foursquare 由来の行の record_id と同じ値です
+  - placemaker_url で、その場所を Foursquare の Placemaker のページで開けます
+topics:
+  - POI
+  - 施設
+  - 店舗
+  - 飲食店
+  - GIS
+  - Foursquare
+sources: [places]
+primary_key: [fsq_place_id]
+columns:
+  - name: fsq_place_id
+    title: Foursquare の場所 ID
+    description: 配布元の場所の ID。リリースをまたいで同じ場所に同じ ID
+  - name: name
+    title: 名称
+  - name: latitude
+    title: 緯度
+  - name: longitude
+    title: 経度
+  - name: address
+    title: 住所
+    description: 番地までの住所の文字列。表記は揃っていない
+  - name: locality
+    title: 市区町村
+  - name: region
+    title: 都道府県
+  - name: postcode
+    title: 郵便番号
+  - name: admin_region
+    title: 行政区域
+  - name: post_town
+    title: 郵便の町名
+  - name: po_box
+    title: 私書箱
+  - name: country
+    title: 国コード
+    description: ISO 3166-1 alpha-2。この表ではすべて JP
+  - name: date_created
+    title: 作成日
+    description: 配布元にこの場所が登録された日
+  - name: date_refreshed
+    title: 最終確認日
+    description: 配布元がこの場所の情報を最後に確認した日
+  - name: date_closed
+    title: 閉店日
+    description: 配布元が閉店・廃止と判定した日。営業中なら NULL
+  - name: tel
+    title: 電話番号
+  - name: website
+    title: Web サイト
+  - name: email
+    title: メールアドレス
+  - name: facebook_id
+    title: Facebook の ID
+  - name: instagram
+    title: Instagram のアカウント
+  - name: twitter
+    title: X（Twitter）のアカウント
+  - name: fsq_category_ids
+    title: カテゴリ ID
+    description: places.category の category_id。複数あるときは先頭が主なもの
+  - name: fsq_category_labels
+    title: カテゴリ
+    description: カテゴリを最上位から「 > 」でつないだもの。fsq_category_ids と同じ順
+  - name: placemaker_url
+    title: Placemaker の URL
+    description: この場所を Foursquare の Placemaker のページで開く URL
+  - name: unresolved_flags
+    title: 未確認の印
+    description: |-
+      利用者の報告で付き、配布元がまだ裏付けていない印。closed（閉店）、duplicate（重複）、delete（削除すべき）、privatevenue（私的な場所）、inappropriate（不適切）、doesnt_exist（存在しない）
+  - name: geom
+    title: 位置
+  - name: bbox
+    title: 外接矩形
+  - name: mesh1
+    title: 1 次メッシュコード
+    description: JIS X 0410 の 1 次メッシュ（約 80km 四方）。Queria が緯度・経度から付けた
+    entity: mesh
+  - name: mesh2
+    title: 2 次メッシュコード
+    description: JIS X 0410 の 2 次メッシュ（約 10km 四方）。Queria が緯度・経度から付けた
+    entity: mesh
+  - name: mesh3
+    title: 3 次メッシュコード
+    description: JIS X 0410 の 3 次メッシュ（約 1km 四方）。Queria が緯度・経度から付けた
+    entity: mesh
+  - name: snapshot_id
+    title: スナップショット ID
+    description: 取り込んだ配布元の Iceberg テーブルのスナップショット
+  - name: snapshot_committed_at
+    title: スナップショットの作成時刻
