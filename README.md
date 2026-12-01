@@ -17,7 +17,7 @@ As set forth more fully in the License, if you use, modify, or distribute the Da
 You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0. Unless required by applicable law or agreed to in writing, the Data distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
 ```
 
-Queria による変更の通知: Queria は国コードが JP の行の抽出、日付の列の型の変換、メッシュコードと取り込んだスナップショットの列の追加、行の並べ替えを行いました。値は変えていません。
+Queria による変更の通知: Queria は国コードが JP の行の抽出、日付の列の型の変換、メッシュコードと取得した時刻の列の追加、行の並べ替えを行いました。値は変えていません。
 
 ## テーブル
 
