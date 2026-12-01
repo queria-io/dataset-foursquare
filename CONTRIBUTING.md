@@ -13,3 +13,7 @@ FOURSQUARE_TOKEN=... scripts/build.sh   # fdl checkout → python main.py → fd
 ```
 
 毎月 GitHub Actions の Apply が実行され、最新のリリースを取り込みます。トークンはリポジトリのシークレット `FOURSQUARE_TOKEN` に置きます。
+
+## トークンの差し替え
+
+Places Portal のトークンは最長 1 か月で切れます。作り直したら、シークレット `FOURSQUARE_TOKEN` と、リポジトリ変数 `FOURSQUARE_TOKEN_EXPIRES`（期限の日付、YYYY-MM-DD）を更新します。期限の 5 日前から、Token expiry のワークフローが Discord に知らせます。
