@@ -1,0 +1,33 @@
+name: Apply
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 毎月 25 日 05:00 JST。配布元のリリースは月 1 回、中旬に出る
+    - cron: "0 20 24 * *"
+  workflow_dispatch:
+    inputs:
+      allow_empty:
+        description: テーブルの行が前のバージョンと同じでもバージョンを作る (行グループや圧縮だけを変えたとき)
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Queria への書き込みは GitHub Actions の OIDC で 1 時間のトークンを取って行う
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      dataset_name: foursquare
+      allow_empty: ${{ inputs.allow_empty == true }}
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      FOURSQUARE_TOKEN: ${{ secrets.FOURSQUARE_TOKEN }}
