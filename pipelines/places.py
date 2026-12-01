@@ -20,7 +20,8 @@ import duckdb
 
 logger = logging.getLogger("pipelines")
 
-CATALOG_ENDPOINT = os.environ.get("FOURSQUARE_CATALOG_ENDPOINT", "")
+# Places Portal の「Access Data」の DuckDB の手順と同じ接続先
+CATALOG_ENDPOINT = "https://catalog.h3-hub.foursquare.com/iceberg"
 WAREHOUSE = os.environ.get("FOURSQUARE_WAREHOUSE", "")
 NAMESPACE = os.environ.get("FOURSQUARE_NAMESPACE", "")
 
@@ -48,8 +49,8 @@ def copy(con: duckdb.DuckDBPyConnection, query: str, output: Path) -> int:
 def download_places() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     con = connect_catalog()
-    places = f"fsq.{NAMESPACE}.places"
-    categories = f"fsq.{NAMESPACE}.categories"
+    places = f"fsq.{NAMESPACE}.places_os"
+    categories = f"fsq.{NAMESPACE}.categories_os"
 
     rows = copy(con, f"SELECT * FROM {places} WHERE country = 'JP'", OUTPUT_DIR / "place.parquet")
     logger.info("places: %d rows", rows)
