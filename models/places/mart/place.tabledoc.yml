@@ -94,8 +94,6 @@ columns:
     title: 3 次メッシュコード
     description: JIS X 0410 の 3 次メッシュ（約 1km 四方）。Queria が緯度・経度から付けた
     entity: mesh
-  - name: snapshot_id
-    title: スナップショット ID
-    description: 取り込んだ配布元の Iceberg テーブルのスナップショット
-  - name: snapshot_committed_at
-    title: スナップショットの作成時刻
+  - name: retrieved_at
+    title: 取得した時刻
+    description: Queria が配布元の Iceberg カタログからこの行を取得した時刻

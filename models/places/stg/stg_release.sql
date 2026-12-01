@@ -1,6 +1,4 @@
-{# スナップショットの作成時刻を timestamptz にする #}
+{# 取得した時刻を timestamptz にする #}
 
-select
-    snapshot_id,
-    cast(committed_at as timestamptz) as committed_at
+select cast(retrieved_at as timestamptz) as retrieved_at
 from {{ ref('raw_release') }}
