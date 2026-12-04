@@ -13,4 +13,5 @@ select
     r.retrieved_at
 from {{ ref('stg_place') }} as p
 cross join release as r
+where p.country = 'JP'
 order by st_hilbert(p.longitude, p.latitude, {'min_x': 122.0, 'min_y': 20.0, 'max_x': 154.5, 'max_y': 46.0}::box_2d)

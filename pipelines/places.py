@@ -1,12 +1,12 @@
-"""Foursquare OS Places から日本の場所とカテゴリを取り出す。
+"""Foursquare OS Places から世界の場所とカテゴリを取得する。
 
 配布元は Places Portal の Iceberg カタログ。トークン (FOURSQUARE_TOKEN) で読む。
 列は配布元のスキーマのまま全部残し、型の付け直しと列の追加は dbt で行う。
 
 出力:
-- data/places/place.parquet（1行 = 1 場所。country が JP の行）
+- data/places/place_world.parquet（1行 = 1 場所）
 - data/places/category.parquet（1行 = 1 カテゴリ。全カテゴリ）
-- data/places/release.parquet（1行。取得した時刻）
+- data/places/release.parquet（1行。場所のスナップショット ID と取得した時刻）
 
 データソース: Foursquare OS Places
 https://docs.foursquare.com/data-products/docs/access-fsq-os-places
@@ -42,22 +42,35 @@ def connect_catalog() -> duckdb.DuckDBPyConnection:
 
 
 def copy(con: duckdb.DuckDBPyConnection, query: str, output: Path) -> int:
-    con.execute(f"COPY ({query}) TO '{output}' (FORMAT parquet, COMPRESSION zstd)")
-    return con.execute(f"SELECT count(*) FROM '{output}'").fetchone()[0]
+    return con.execute(f"COPY ({query}) TO '{output}' (FORMAT parquet, COMPRESSION zstd)").fetchone()[0]
 
 
 def download_places() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    con = connect_catalog()
     places = f"fsq.{NAMESPACE}.places_os"
     categories = f"fsq.{NAMESPACE}.categories_os"
 
-    rows = copy(con, f"SELECT * FROM {places} WHERE country = 'JP'", OUTPUT_DIR / "place.parquet")
-    logger.info("places: %d rows", rows)
-    if rows == 0:
-        raise RuntimeError("no place in Japan")
+    with connect_catalog() as con:
+        (snapshot_id,) = con.execute(f"""
+            SELECT (metadata::JSON ->> 'current-snapshot-id')::BIGINT
+            FROM iceberg_load_table_response({places})
+        """).fetchone()
+        if snapshot_id is None or snapshot_id < 0:
+            raise RuntimeError("places_os does not have a current Iceberg snapshot")
 
-    logger.info("categories: %d rows", copy(con, f"SELECT * FROM {categories}", OUTPUT_DIR / "category.parquet"))
+        # 読んだスナップショットと公開表に記録する ID を一致させる。
+        rows = copy(
+            con,
+            f"SELECT * FROM {places} AT (VERSION => {snapshot_id})",
+            OUTPUT_DIR / "place_world.parquet",
+        )
+        logger.info("places: %d rows (snapshot %d)", rows, snapshot_id)
+        if rows == 0:
+            raise RuntimeError("places_os is empty")
 
-    # いつ取得したかを残す。配布元は月 1 回、テーブルを新しいリリースで置き換える
-    copy(con, "SELECT current_timestamp AS retrieved_at", OUTPUT_DIR / "release.parquet")
+        logger.info("categories: %d rows", copy(con, f"SELECT * FROM {categories}", OUTPUT_DIR / "category.parquet"))
+        copy(
+            con,
+            f"SELECT {snapshot_id}::BIGINT AS source_snapshot_id, current_timestamp AS retrieved_at",
+            OUTPUT_DIR / "release.parquet",
+        )

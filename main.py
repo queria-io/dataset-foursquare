@@ -1,6 +1,6 @@
 """Foursquare OS Places データパイプライン。
 
-1. places: 最新リリースから日本の場所とカテゴリを取り出す
+1. places: 最新のスナップショットから世界の場所とカテゴリを取得する
 2. dbt: dbt ビルド
 """
 
@@ -23,7 +23,7 @@ def dbt_build():
 
 
 def main():
-    logger.info("1/2: places (Foursquare OS Places 日本の場所)")
+    logger.info("1/2: places (Foursquare OS Places)")
     download_places()
 
     logger.info("2/2: dbt build")
