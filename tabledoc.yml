@@ -2,7 +2,7 @@ $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: foursquare
 title: Foursquare OS Places
 description: |-
-  Foursquare が公開する場所のデータ（Foursquare OS Places）のうち、日本の場所です。作成日・最終確認日・閉店日・未確認の印・連絡先まで、配布元の全列をそのまま持ちます。毎月、配布元の最新リリースから取得し直します。
+  Foursquare が公開する世界の場所のデータ（Foursquare OS Places）です。作成日・最終確認日・閉店日・未確認の印・連絡先など、配布元の全列を持ちます。世界と日本のテーブルを、毎月同じスナップショットから作ります。
 
   出典：Foursquare Labs, Inc.「Foursquare OS Places」（Apache-2.0）。NOTICE はデータセットの説明にあります。Queria が加工したものです。
 topics:
@@ -29,7 +29,6 @@ contributors:
     url: https://opensource.foursquare.com/os-places/
     roles: [rightsHolder]
 
-spatial_coverage: [JP]
 update_frequency: monthly
 schemas:
   - name: places

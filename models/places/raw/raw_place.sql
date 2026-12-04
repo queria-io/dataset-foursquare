@@ -1,3 +1,3 @@
-{# Foursquare OS Places の日本の行 (data/places/place.parquet、pipelines/places.py が書く)。取得したままの形 #}
+{# Foursquare OS Places の全世界の行。pipelines/places.py が配布元の列のまま書く #}
 
-select * from read_parquet('data/places/place.parquet')
+select * from read_parquet('data/places/place_world.parquet')

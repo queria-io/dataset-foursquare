@@ -1,8 +1,8 @@
 # Foursquare OS Places
 
-[Foursquare OS Places](https://opensource.foursquare.com/os-places/) のうち、日本（国コード JP）の場所を SQL で集計・地図表示できるテーブルにしたデータセットです。毎月、配布元の最新リリースから取得し直します。
+[Foursquare OS Places](https://opensource.foursquare.com/os-places/) の世界の場所を SQL で集計・地図表示できるデータセットです。毎月、配布元の最新スナップショットを取得し、世界の場所と日本の場所のテーブルを作ります。
 
-配布元の列は名前と値を変えずに全部持ちます。作成日（`date_created`）・最終確認日（`date_refreshed`）・閉店日（`date_closed`）・未確認の印（`unresolved_flags`）・電話番号・Web サイト・メールアドレス・SNS のアカウントも含みます。位置から JIS X 0410 のメッシュコード（`mesh1` / `mesh2` / `mesh3`）を付けています。
+配布元の全列を持ちます。作成日（`date_created`）・最終確認日（`date_refreshed`）・閉店日（`date_closed`）・未確認の印（`unresolved_flags`）・電話番号・Web サイト・メールアドレス・SNS のアカウントも含みます。日本のテーブルには、位置から求めた JIS X 0410 のメッシュコード（`mesh1` / `mesh2` / `mesh3`）もあります。
 
 ## 出典と利用条件
 
@@ -17,14 +17,17 @@ As set forth more fully in the License, if you use, modify, or distribute the Da
 You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0. Unless required by applicable law or agreed to in writing, the Data distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
 ```
 
-Queria による変更の通知: Queria は国コードが JP の行の抽出、日付の列の型の変換、メッシュコードと取得した時刻の列の追加、行の並べ替えを行いました。値は変えていません。
+Queria による変更の通知: Queria は日付と位置の型を変換し、行を並べ替え、取得時刻を追加しました。世界のテーブルには配布元のスナップショット ID を、日本のテーブルには国コードが JP の行とメッシュコードを載せています。
 
 ## テーブル
 
 | テーブル | 内容 |
 | --- | --- |
 | `places.place` | 日本の場所。1 行が 1 か所。配布元の全列とメッシュコード |
+| `places.place_world` | 日本を含む世界の場所。1 行が 1 か所。配布元の全列とスナップショット ID |
 | `places.category` | Foursquare のカテゴリ。1 行が 1 カテゴリ、最大 6 段の階層 |
+
+世界のテーブルを使うときは `country` で国を絞れます。国コードや営業状況が分からない行も残しています。
 
 ## 閉店と品質の印
 

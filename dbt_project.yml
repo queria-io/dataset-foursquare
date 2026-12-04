@@ -18,8 +18,8 @@ models:
   foursquare:
     +database: foursquare
     places:
-      # 行グループと圧縮は overturemaps の places と同じにする。範囲で絞るクエリが
-      # 行グループの統計で読み飛ばせるよう、raw でヒルベルト曲線の順に並べる
+      # 範囲や国で絞るクエリが行グループの統計で読み飛ばせるよう、
+      # 日本の場所はヒルベルト曲線の順、世界の場所は国コード順に mart で並べる
       +pre-hook:
         - "CALL foursquare.set_option('parquet_row_group_size', 32768, schema => 'places')"
         - "CALL foursquare.set_option('parquet_compression', 'zstd', schema => 'places')"
