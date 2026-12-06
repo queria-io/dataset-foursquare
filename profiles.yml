@@ -19,6 +19,10 @@ foursquare:
       # ときにしか決められず、SET では変えられない
       config_options:
         custom_user_agent: "{{ env_var('QUERIA_USER_AGENT', '') }}"
+      # 世界の全件を並べ替えるとき、GitHub ホステッドのランナー (16GB) のメモリを
+      # 使い切らないよう上限を置き、はみ出した分はディスクに書く
+      settings:
+        memory_limit: 8GB
       # incremental のモデルが公開中のデータファイルを読むときに、リポジトリのトークンを付ける。
       # 非公開のデータセットはトークンが無いと 404 になる (shared/scripts/fdl_read.py)
       module_paths:
