@@ -1,0 +1,35 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: foursquare
+title: Foursquare OS Places
+description: |-
+  Foursquare が公開する世界の場所のデータ（Foursquare OS Places）です。作成日・最終確認日・閉店日・未確認の印・連絡先など、配布元の全列を持ちます。世界と日本のテーブルを、毎月同じスナップショットから作ります。
+
+  出典：Foursquare Labs, Inc.「Foursquare OS Places」（Apache-2.0）。NOTICE はデータセットの説明にあります。Queria が加工したものです。
+topics:
+  - POI
+  - 施設
+  - 店舗
+  - 飲食店
+  - 閉店
+  - 地図
+  - GIS
+  - Foursquare
+language: ja
+licenses:
+  - Apache-2.0
+
+sources:
+  - id: places
+    title: Foursquare OS Places
+    url: https://docs.foursquare.com/data-products/docs/access-fsq-os-places
+
+contributors:
+  - id: os-places
+    title: Foursquare Labs, Inc.
+    url: https://opensource.foursquare.com/os-places/
+    roles: [rightsHolder]
+
+update_frequency: monthly
+schemas:
+  - name: places
+    title: 場所

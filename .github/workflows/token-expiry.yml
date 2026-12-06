@@ -1,0 +1,26 @@
+name: Token expiry
+
+# Places Portal のトークンは最長 1 か月で切れる。期限 (リポジトリ変数
+# FOURSQUARE_TOKEN_EXPIRES、YYYY-MM-DD) の 5 日前から Discord に知らせる
+on:
+  schedule:
+    - cron: "0 0 * * *" # 毎日 09:00 JST
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - env:
+          EXPIRES: ${{ vars.FOURSQUARE_TOKEN_EXPIRES }}
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          [ -n "$EXPIRES" ] || { echo "FOURSQUARE_TOKEN_EXPIRES is not set" >&2; exit 1; }
+          days=$(( ($(date -d "$EXPIRES" +%s) - $(date +%s)) / 86400 ))
+          echo "FOURSQUARE_TOKEN expires in $days days"
+          [ "$days" -le 5 ] || exit 0
+          [ -n "$WEBHOOK" ] || exit 0
+          curl -s -H "Content-Type: application/json" \
+            -d "{\"content\": \"dataset-foursquare: FOURSQUARE_TOKEN expires on $EXPIRES ($days days). Create a new token in Places Portal and update the secret and FOURSQUARE_TOKEN_EXPIRES.\"}" \
+            "$WEBHOOK"

@@ -1,0 +1,33 @@
+name: "foursquare"
+version: "1.0.0"
+
+profile: "foursquare"
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros", "shared/macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  foursquare:
+    +database: foursquare
+    places:
+      # 範囲や国で絞るクエリが行グループの統計で読み飛ばせるよう、
+      # 日本の場所はヒルベルト曲線の順、世界の場所は国コード順に mart で並べる
+      +pre-hook:
+        - "CALL foursquare.set_option('parquet_row_group_size', 32768, schema => 'places')"
+        - "CALL foursquare.set_option('parquet_compression', 'zstd', schema => 'places')"
+        - "CALL foursquare.set_option('parquet_version', '2', schema => 'places')"
+      # raw・stg は実体化せず mart に展開させる。数百万行の表を 2 重に持たない
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
