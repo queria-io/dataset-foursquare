@@ -15,6 +15,7 @@ topics:
   - GIS
   - Foursquare
 sources: [places]
+spatial_coverage: [JP]
 primary_key: [fsq_place_id]
 columns:
   - name: fsq_place_id
