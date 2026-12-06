@@ -26,13 +26,15 @@ WAREHOUSE = "places"
 NAMESPACE = "datasets"
 
 OUTPUT_DIR = Path("data/places")
+MEMORY_LIMIT = "8GB"
 
 
 def connect_catalog() -> duckdb.DuckDBPyConnection:
     token = os.environ.get("FOURSQUARE_TOKEN")
     if not token:
         raise SystemExit("FOURSQUARE_TOKEN is not set (Places Portal access token)")
-    con = duckdb.connect()
+    # GitHub ホステッドのランナー (16GB) で世界の全件を読んでも落ちないよう、使うメモリを抑える
+    con = duckdb.connect(config={"memory_limit": MEMORY_LIMIT})
     for extension in ("httpfs", "iceberg"):
         con.install_extension(extension)
         con.load_extension(extension)
