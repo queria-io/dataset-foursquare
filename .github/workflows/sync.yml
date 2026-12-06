@@ -27,6 +27,7 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       dataset_name: foursquare
+      free_disk: true
       allow_empty: ${{ inputs.allow_empty == true }}
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
