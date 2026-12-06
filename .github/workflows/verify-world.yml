@@ -34,7 +34,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p /tmp/lake/data
-          (while true; do echo "$(date +%s) $(df --output=used -B1M / | tail -1)" >> /tmp/disk.log; sleep 10; done) &
+          (while true; do echo "$(date +%s) $(df --output=used -B1M / | tail -1) $(free -m | awk "/Mem:/{print \$3}")" >> /tmp/disk.log; sleep 10; done) &
           start=$(date +%s)
           /usr/bin/time -v bash -c 'uv run python main.py' 2>&1 | tee /tmp/build.log
           echo "elapsed_min=$(( ($(date +%s) - start) / 60 ))"
@@ -43,6 +43,7 @@ jobs:
         run: |
           echo "disk used MiB: start $(head -1 /tmp/disk.log | cut -d' ' -f2) peak $(sort -k2 -n /tmp/disk.log | tail -1 | cut -d' ' -f2)"
           grep -E "Maximum resident|Elapsed" /tmp/build.log || true
+          echo "mem used MiB peak $(sort -k3 -n /tmp/disk.log | tail -1)"
           du -sh data /tmp/lake/data 2>/dev/null || true
           find /tmp/lake/data -name '*.parquet' | sed 's|/[^/]*$||' | sort | uniq -c || true
           du -sh /tmp/lake/data/*/* 2>/dev/null || true
