@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 世界の場所
-description: |-
-  Foursquare OS Places の世界の場所です。1 行が 1 か所で、日本や国コードのない行も含みます。店だけを数えるときは、カテゴリで対象を絞ってください。
+title:
+  ja: 世界の場所
+  en: Places worldwide
+description:
+  ja: |-
+    Foursquare OS Places の世界の場所です。1 行が 1 か所で、日本の場所と、国コードの無い行を含みます。店だけを集計するときは、カテゴリで対象を絞ってください。
 
-  閉店した場所も残しています。closed_date が NULL の行にも、配布元が未確認の閉店が含まれることがあります。placemaker_url から配布元の場所のページを開けます。
+    閉店した場所も残しています。closed_date が NULL の行にも、配布元が確認していない閉店が含まれることがあります。placemaker_url を開くと、配布元の場所のページが開きます。
+  en: |-
+    Places worldwide in Foursquare OS Places. Each row is one place, including places in Japan and rows without a country code. To count only shops, filter by category.
+
+    Closed places are kept. Rows where closed_date is NULL can also include closures that the source has not verified. Opening placemaker_url shows the place's page at the source.
 topics:
   - POI
   - 施設
@@ -39,7 +46,7 @@ columns:
     title: 私書箱
   - name: country
     title: 国コード
-    description: 配布元の ISO 3166-1 alpha-2 国コード。値のない行も残す
+    description: 配布元の ISO 3166-1 alpha-2 国コード。値のない行も残している
   - name: created_date
     title: 作成日
     description: 配布元がこの場所をデータベースに登録した日
