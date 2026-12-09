@@ -3,7 +3,7 @@ title: 世界の場所
 description: |-
   Foursquare OS Places の世界の場所です。1 行が 1 か所で、日本や国コードのない行も含みます。店だけを数えるときは、カテゴリで対象を絞ってください。
 
-  閉店した場所も残しています。date_closed が NULL の行にも、配布元が未確認の閉店が含まれることがあります。placemaker_url から配布元の場所のページを開けます。
+  閉店した場所も残しています。closed_date が NULL の行にも、配布元が未確認の閉店が含まれることがあります。placemaker_url から配布元の場所のページを開けます。
 topics:
   - POI
   - 施設
@@ -23,13 +23,13 @@ columns:
     title: 緯度
   - name: longitude
     title: 経度
-  - name: address
+  - name: full_address
     title: 住所
   - name: locality
     title: 市区町村
   - name: region
     title: 州・都道府県
-  - name: postcode
+  - name: postal_code
     title: 郵便番号
   - name: admin_region
     title: 行政区域
@@ -40,16 +40,16 @@ columns:
   - name: country
     title: 国コード
     description: 配布元の ISO 3166-1 alpha-2 国コード。値のない行も残す
-  - name: date_created
+  - name: created_date
     title: 作成日
     description: 配布元がこの場所をデータベースに登録した日
-  - name: date_refreshed
+  - name: refreshed_date
     title: 最終更新確認日
     description: 配布元がこの場所の情報を最後に確認または更新した日
-  - name: date_closed
+  - name: closed_date
     title: 閉店日
     description: 配布元がこの場所を閉店・廃止と記録した日
-  - name: tel
+  - name: phone
     title: 電話番号
   - name: website
     title: Web サイト
@@ -63,7 +63,7 @@ columns:
     title: X（Twitter）のアカウント
   - name: fsq_category_ids
     title: カテゴリ ID
-    description: places.category の category_id
+    description: places.categories の category_id
   - name: fsq_category_labels
     title: カテゴリ
   - name: placemaker_url
@@ -72,7 +72,7 @@ columns:
   - name: unresolved_flags
     title: 未確認の印
     description: 利用者が報告し、配布元がまだ確認を終えていない印
-  - name: geom
+  - name: geometry
     title: 位置
   - name: bbox
     title: 外接矩形
