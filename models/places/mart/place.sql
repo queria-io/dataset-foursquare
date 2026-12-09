@@ -6,10 +6,10 @@ with release as (
 )
 
 select
-    p.*,
-    {{ jis_mesh1('p.longitude', 'p.latitude') }} as mesh1,
-    {{ jis_mesh2('p.longitude', 'p.latitude') }} as mesh2,
-    {{ jis_mesh3('p.longitude', 'p.latitude') }} as mesh3,
+    p.* rename (locality as city_and_county, region as prefecture),
+    {{ jis_mesh1('p.longitude', 'p.latitude') }} as mesh_80km_code,
+    {{ jis_mesh2('p.longitude', 'p.latitude') }} as mesh_10km_code,
+    {{ jis_mesh3('p.longitude', 'p.latitude') }} as mesh_1km_code,
     r.retrieved_at
 from {{ ref('stg_place') }} as p
 cross join release as r

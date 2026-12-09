@@ -1,0 +1,26 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: カテゴリ
+  en: Categories
+description:
+  ja: |-
+    Foursquare のカテゴリの一覧です。1 行が 1 カテゴリで、最大 6 段の階層があります。places.place の fsq_category_ids は、この表の category_id を指します。
+  en: |-
+    List of Foursquare categories. Each row is one category, in a hierarchy of up to six levels. fsq_category_ids in places.place refers to category_id in this table.
+topics:
+  - POI
+  - 業種
+  - Foursquare
+sources: [places]
+primary_key: [category_id]
+columns:
+  - name: category_id
+    title: カテゴリ ID
+  - name: category_level
+    title: 階層
+    description: 1〜6。1 が最上位
+  - name: category_name
+    title: カテゴリ名
+  - name: category_label
+    title: カテゴリの階層
+    description: 最上位から「 > 」で連結した文字列

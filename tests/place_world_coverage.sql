@@ -6,7 +6,7 @@ with world as (
         count(*) filter (where source_snapshot_id is null) as missing_snapshot_rows,
         min(source_snapshot_id) as first_snapshot,
         max(source_snapshot_id) as last_snapshot
-    from {{ ref('place_world') }}
+    from {{ ref('world_places') }}
 ), japan as (
     select
         count(*) as rows,
