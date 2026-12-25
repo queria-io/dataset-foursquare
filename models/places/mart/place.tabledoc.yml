@@ -29,82 +29,170 @@ spatial_coverage: [JP]
 primary_key: [fsq_place_id]
 columns:
   - name: fsq_place_id
-    title: Foursquare の場所 ID
-    description: 配布元の場所の ID。リリースが変わっても、同じ場所の ID は変わらない
+    title:
+      ja: Foursquare の場所 ID
+      en: Foursquare place ID
+    description:
+      ja: 配布元の場所の ID。リリースが変わっても、同じ場所の ID は変わらない
+      en: Distributor's place ID. The ID of the same place does not change even when the release changes
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: full_address
-    title: 住所
-    description: 番地までの住所の文字列。表記は統一されていない
+    title:
+      ja: 住所
+      en: Address
+    description:
+      ja: 番地までの住所の文字列。表記は統一されていない
+      en: Address string down to the block number. Notation is not standardized
   - name: city_and_county
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture
   - name: postal_code
-    title: 郵便番号
+    title:
+      ja: 郵便番号
+      en: Postal code
   - name: admin_region
-    title: 行政区域
+    title:
+      ja: 行政区域
+      en: Administrative area
   - name: post_town
-    title: 郵便の町名
+    title:
+      ja: 郵便の町名
+      en: Postal town name
   - name: po_box
-    title: 私書箱
+    title:
+      ja: 私書箱
+      en: Post office box
   - name: country
-    title: 国コード
-    description: ISO 3166-1 alpha-2。この表ではすべて JP
+    title:
+      ja: 国コード
+      en: Country code
+    description:
+      ja: ISO 3166-1 alpha-2。この表ではすべて JP
+      en: ISO 3166-1 alpha-2. All JP in this table
   - name: created_date
-    title: 作成日
-    description: 配布元にこの場所が登録された日
+    title:
+      ja: 作成日
+      en: Creation date
+    description:
+      ja: 配布元にこの場所が登録された日
+      en: Date this place was registered with the distributor
   - name: refreshed_date
-    title: 最終確認日
-    description: 配布元がこの場所の情報を最後に確認した日
+    title:
+      ja: 最終確認日
+      en: Last confirmation date
+    description:
+      ja: 配布元がこの場所の情報を最後に確認した日
+      en: Date the distributor last confirmed the information on this place
   - name: closed_date
-    title: 閉店日
-    description: 配布元が閉店・廃止と判定した日。営業中なら NULL
+    title:
+      ja: 閉店日
+      en: Closing date
+    description:
+      ja: 配布元が閉店・廃止と判定した日。営業中なら NULL
+      en: Date the distributor judged it closed or abolished. NULL if in operation
   - name: phone
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Phone number
   - name: website
-    title: Web サイト
+    title:
+      ja: Web サイト
+      en: Website
   - name: email
-    title: メールアドレス
+    title:
+      ja: メールアドレス
+      en: Email address
   - name: facebook_id
-    title: Facebook の ID
+    title:
+      ja: Facebook の ID
+      en: Facebook ID
   - name: instagram
-    title: Instagram のアカウント
+    title:
+      ja: Instagram のアカウント
+      en: Instagram account
   - name: twitter
-    title: X（Twitter）のアカウント
+    title:
+      ja: X（Twitter）のアカウント
+      en: X (Twitter) account
   - name: fsq_category_ids
-    title: カテゴリ ID
-    description: places.categories の category_id。複数あるときは先頭が主なもの
+    title:
+      ja: カテゴリ ID
+      en: Category ID
+    description:
+      ja: places.categories の category_id。複数あるときは先頭が主なもの
+      en: category_id of places.categories. When there are several, the first is the primary one
   - name: fsq_category_labels
-    title: カテゴリ
-    description: カテゴリを最上位から「 > 」で連結した文字列。fsq_category_ids と同じ順
+    title:
+      ja: カテゴリ
+      en: Category
+    description:
+      ja: カテゴリを最上位から「 > 」で連結した文字列。fsq_category_ids と同じ順
+      en: String joining the categories from the top level with " > ". Same order as fsq_category_ids
   - name: placemaker_url
-    title: Placemaker の URL
-    description: この場所を Foursquare の Placemaker のページで開く URL
+    title:
+      ja: Placemaker の URL
+      en: Placemaker URL
+    description:
+      ja: この場所を Foursquare の Placemaker のページで開く URL
+      en: URL that opens this place on Foursquare's Placemaker page
   - name: unresolved_flags
-    title: 未確認の印
+    title:
+      ja: 未確認の印
+      en: Unconfirmed mark
     description: |-
       利用者の報告で付き、配布元がまだ裏付けていない印。closed（閉店）、duplicate（重複）、delete（削除すべき）、privatevenue（私的な場所）、inappropriate（不適切）、doesnt_exist（存在しない）
   - name: geometry
-    title: 位置
+    title:
+      ja: 位置
+      en: Position
   - name: bbox
-    title: 外接矩形
+    title:
+      ja: 外接矩形
+      en: Bounding rectangle
   - name: mesh_80km_code
-    title: 1 次メッシュコード
-    description: JIS X 0410 の 1 次メッシュ（約 80km 四方）。Queria が緯度・経度から付けたもの
+    title:
+      ja: 1 次メッシュコード
+      en: 1st-level mesh code
+    description:
+      ja: JIS X 0410 の 1 次メッシュ（約 80km 四方）。Queria が緯度・経度から付けたもの
+      en: JIS X 0410 first-level mesh (about 80km square). Assigned by Queria from latitude and longitude
     entity: mesh
   - name: mesh_10km_code
-    title: 2 次メッシュコード
-    description: JIS X 0410 の 2 次メッシュ（約 10km 四方）。Queria が緯度・経度から付けたもの
+    title:
+      ja: 2 次メッシュコード
+      en: 2nd-level mesh code
+    description:
+      ja: JIS X 0410 の 2 次メッシュ（約 10km 四方）。Queria が緯度・経度から付けたもの
+      en: JIS X 0410 second-level mesh (about 10km square). Assigned by Queria from latitude and longitude
     entity: mesh
   - name: mesh_1km_code
-    title: 3 次メッシュコード
-    description: JIS X 0410 の 3 次メッシュ（約 1km 四方）。Queria が緯度・経度から付けたもの
+    title:
+      ja: 3 次メッシュコード
+      en: 3rd-level mesh code
+    description:
+      ja: JIS X 0410 の 3 次メッシュ（約 1km 四方）。Queria が緯度・経度から付けたもの
+      en: JIS X 0410 third-level mesh (about 1km square). Assigned by Queria from latitude and longitude
     entity: mesh
   - name: retrieved_at
-    title: 取得した時刻
-    description: Queria が配布元の Iceberg カタログからこの行を取得した時刻
+    title:
+      ja: 取得した時刻
+      en: Retrieval time
+    description:
+      ja: Queria が配布元の Iceberg カタログからこの行を取得した時刻
+      en: Time Queria retrieved this row from the distributor's Iceberg catalog

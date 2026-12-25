@@ -15,12 +15,24 @@ sources: [places]
 primary_key: [category_id]
 columns:
   - name: category_id
-    title: カテゴリ ID
+    title:
+      ja: カテゴリ ID
+      en: Category ID
   - name: category_level
-    title: 階層
-    description: 1〜6。1 が最上位
+    title:
+      ja: 階層
+      en: Hierarchy level
+    description:
+      ja: 1〜6。1 が最上位
+      en: 1-6. 1 is the highest
   - name: category_name
-    title: カテゴリ名
+    title:
+      ja: カテゴリ名
+      en: Category name
   - name: category_label
-    title: カテゴリの階層
-    description: 最上位から「 > 」で連結した文字列
+    title:
+      ja: カテゴリの階層
+      en: Category level
+    description:
+      ja: 最上位から「 > 」で連結した文字列
+      en: String concatenated from the top level with " > "

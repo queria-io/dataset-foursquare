@@ -22,70 +22,148 @@ sources: [places]
 primary_key: [fsq_place_id]
 columns:
   - name: fsq_place_id
-    title: Foursquare の場所 ID
-    description: 配布元の場所の ID
+    title:
+      ja: Foursquare の場所 ID
+      en: Foursquare place ID
+    description:
+      ja: 配布元の場所の ID
+      en: Distributor's place ID
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: full_address
-    title: 住所
+    title:
+      ja: 住所
+      en: Address
   - name: locality
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: region
-    title: 州・都道府県
+    title:
+      ja: 州・都道府県
+      en: State or prefecture
   - name: postal_code
-    title: 郵便番号
+    title:
+      ja: 郵便番号
+      en: Postal code
   - name: admin_region
-    title: 行政区域
+    title:
+      ja: 行政区域
+      en: Administrative area
   - name: post_town
-    title: 郵便の町名
+    title:
+      ja: 郵便の町名
+      en: Postal town name
   - name: po_box
-    title: 私書箱
+    title:
+      ja: 私書箱
+      en: Post office box
   - name: country
-    title: 国コード
-    description: 配布元の ISO 3166-1 alpha-2 国コード。値のない行も残している
+    title:
+      ja: 国コード
+      en: Country code
+    description:
+      ja: 配布元の ISO 3166-1 alpha-2 国コード。値のない行も残している
+      en: Distributor's ISO 3166-1 alpha-2 country code. Rows without a value are also kept
   - name: created_date
-    title: 作成日
-    description: 配布元がこの場所をデータベースに登録した日
+    title:
+      ja: 作成日
+      en: Creation date
+    description:
+      ja: 配布元がこの場所をデータベースに登録した日
+      en: Date the distributor registered this place in its database
   - name: refreshed_date
-    title: 最終更新確認日
-    description: 配布元がこの場所の情報を最後に確認または更新した日
+    title:
+      ja: 最終更新確認日
+      en: Date of last update check
+    description:
+      ja: 配布元がこの場所の情報を最後に確認または更新した日
+      en: Date the distributor last confirmed or updated the information on this place
   - name: closed_date
-    title: 閉店日
-    description: 配布元がこの場所を閉店・廃止と記録した日
+    title:
+      ja: 閉店日
+      en: Closing date
+    description:
+      ja: 配布元がこの場所を閉店・廃止と記録した日
+      en: Date the distributor recorded this place as closed or abolished
   - name: phone
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Phone number
   - name: website
-    title: Web サイト
+    title:
+      ja: Web サイト
+      en: Website
   - name: email
-    title: メールアドレス
+    title:
+      ja: メールアドレス
+      en: Email address
   - name: facebook_id
-    title: Facebook の ID
+    title:
+      ja: Facebook の ID
+      en: Facebook ID
   - name: instagram
-    title: Instagram のアカウント
+    title:
+      ja: Instagram のアカウント
+      en: Instagram account
   - name: twitter
-    title: X（Twitter）のアカウント
+    title:
+      ja: X（Twitter）のアカウント
+      en: X (Twitter) account
   - name: fsq_category_ids
-    title: カテゴリ ID
-    description: places.categories の category_id
+    title:
+      ja: カテゴリ ID
+      en: Category ID
+    description:
+      ja: places.categories の category_id
+      en: category_id of places.categories
   - name: fsq_category_labels
-    title: カテゴリ
+    title:
+      ja: カテゴリ
+      en: Category
   - name: placemaker_url
-    title: Placemaker の URL
-    description: 配布元でこの場所のページを開く URL
+    title:
+      ja: Placemaker の URL
+      en: Placemaker URL
+    description:
+      ja: 配布元でこの場所のページを開く URL
+      en: URL that opens the page of this place at the distributor
   - name: unresolved_flags
-    title: 未確認の印
-    description: 利用者が報告し、配布元がまだ確認を終えていない印
+    title:
+      ja: 未確認の印
+      en: Unconfirmed mark
+    description:
+      ja: 利用者が報告し、配布元がまだ確認を終えていない印
+      en: Mark reported by users that the distributor has not yet finished checking
   - name: geometry
-    title: 位置
+    title:
+      ja: 位置
+      en: Position
   - name: bbox
-    title: 外接矩形
+    title:
+      ja: 外接矩形
+      en: Bounding rectangle
   - name: source_snapshot_id
-    title: 取得元のスナップショット ID
-    description: この行を取得した Foursquare Iceberg のスナップショット ID。再取得できる期間は配布元に従う
+    title:
+      ja: 取得元のスナップショット ID
+      en: Source snapshot ID
+    description:
+      ja: この行を取得した Foursquare Iceberg のスナップショット ID。再取得できる期間は配布元に従う
+      en: Foursquare Iceberg snapshot ID from which this row was obtained. The period during which it can be re-obtained follows the distributor
   - name: retrieved_at
-    title: 取得した時刻
-    description: Queria が配布元のスナップショットを取得した時刻
+    title:
+      ja: 取得した時刻
+      en: Retrieval time
+    description:
+      ja: Queria が配布元のスナップショットを取得した時刻
+      en: Time Queria retrieved the distributor's snapshot
