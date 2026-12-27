@@ -50,3 +50,7 @@ Overture Maps の places は Foursquare OS Places の一部を取り込んでい
 ## 出典の URL
 
 各行の `placemaker_url` は、その場所を Foursquare の Placemaker のページで開く URL です。
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
