@@ -13,14 +13,24 @@ description:
 
     Source: Foursquare Labs, Inc. "Foursquare OS Places" (Apache-2.0). The NOTICE is in the dataset description. Processed by Queria.
 topics:
-  - POI
-  - 施設
-  - 店舗
-  - 飲食店
-  - 閉店
-  - 地図
-  - GIS
-  - Foursquare
+  ja:
+    - POI
+    - 施設
+    - 店舗
+    - 飲食店
+    - 閉店
+    - 地図
+    - GIS
+    - Foursquare
+  en:
+    - POI
+    - facilities
+    - stores
+    - restaurants
+    - store closures
+    - maps
+    - GIS
+    - Foursquare
 language: ja
 licenses:
   - Apache-2.0
